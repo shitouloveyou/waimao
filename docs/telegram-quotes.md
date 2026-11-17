@@ -13,12 +13,12 @@ merchant API and may change or refuse requests. `side=buy` selects advertisers
 buying USDT (the user sells USDT and receives CNY). Filter on `aliPay` or `wxPay`,
 deduplicate ad IDs, numerically sort descending, and show up to ten ads combined.
 Two ads from the same merchant can remain if their limits/payment terms differ.
-Bank-only offers are excluded. Amount is not filtered; limits are shown in CNY.
+Bank-only offers are excluded. Amount is not filtered. The compact reply shows only rank, CNY price per USDT and merchant name.
 
 The server sample returned 200 ads. Pagination and full-market coverage are not
-verified. The reply explicitly describes the top ten *within the returned
-snapshot*, never the guaranteed market-wide best price. Fetch time is displayed,
-not an invented upstream quote timestamp. No cache or fallback exchange rate is
+verified. The ranking is within the returned snapshot, not a guaranteed market-wide best price.
+The compact reply labels prices as reference quotes and omits limits and timestamps
+at the owner’s request. Every accepted query still fetches a fresh snapshot. No cache or fallback exchange rate is
 used. Empty eligible results and upstream failures are reported explicitly.
 
 ## Deployment (Tencent website server)

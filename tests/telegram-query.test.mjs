@@ -27,7 +27,7 @@ test('invalid upstream data fails closed rather than falling back to sell ads or
   assert.match(malformed, /查询失败/);
 });
 
-test('fetch uses merchant buy side and formats price, payment, limits and snapshot time without markup', async () => {
+test('fetch uses merchant buy side and formats a compact price and merchant list', async () => {
   const result = await fetchQuotes(async (url, options) => {
     assert.equal(new URL(url).searchParams.get('side'), 'buy');
     assert.equal(options.redirect, 'error');
@@ -35,13 +35,12 @@ test('fetch uses merchant buy side and formats price, payment, limits and snapsh
   });
   result.fetchedAt = new Date('2026-11-17T01:00:00Z');
   const text = quoteText(result);
-  assert.match(text, /6.6600/);
+  assert.match(text, /1\) 6.66  商家/);
   assert.match(text, /支付宝 \/ 微信/);
-  assert.match(text, /本次返回 1 条/);
   assert.match(text, /商家 伪造行/);
-  assert.match(text, /不保证覆盖全站/);
+  assert.doesNotMatch(text, /限额|查询时间|本次返回/);
   assert.ok(text.length < 4096);
-  assert.match(quoteText({ ...selectQuotes(body([])), fetchedAt: new Date() }), /未返回/);
+  assert.match(quoteText({ ...selectQuotes(body([])), fetchedAt: new Date() }), /暂无符合条件/);
 });
 
 test('only fresh commands from the configured private owner are accepted', () => {
