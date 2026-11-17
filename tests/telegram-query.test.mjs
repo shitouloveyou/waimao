@@ -52,5 +52,5 @@ test('only fresh commands from the configured private owner are accepted', () =>
   for (const change of [{ chat: { type: 'group', id: 123 } }, { from: { id: 456 } }, { date: now / 1000 - 121 }, { text: '/usdt 500' }, { text: 'anything' }]) {
     assert.equal(commandFor({ message: { ...update.message, ...change } }, '123', now), null);
   }
-  for (const text of ['汇率', 'USDT汇率', '/usdt@Edgevora_bot']) assert.equal(commandFor({ message: { ...update.message, text } }, '123', now), 'quote');
+  for (const text of ['z0', 'Z0', '查询汇率', '汇率', 'USDT汇率', '/usdt@Edgevora_bot']) assert.equal(commandFor({ message: { ...update.message, text } }, '123', now), 'quote');
 });

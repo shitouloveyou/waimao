@@ -11,15 +11,15 @@ export function commandFor(update, chatId, now = Date.now()) {
   // Never replay stale queries after downtime or first installation.
   if (!Number.isFinite(m.date) || Math.abs(now / 1000 - m.date) > 120) return null;
   const text = String(m.text || '').trim();
-  if (/^(?:\/usdt(?:@[a-z0-9_]+)?|汇率|USDT汇率)$/i.test(text)) return 'quote';
+  if (/^(?:\/usdt(?:@[a-z0-9_]+)?|z0|查询汇率|汇率|USDT汇率)$/i.test(text)) return 'quote';
   if (/^\/(?:start|help)(?:@[a-z0-9_]+)?$/i.test(text)) return 'help';
   return null;
 }
 
 export async function replyFor(command, fetcher = fetch) {
-  if (command === 'help') return '发送 /usdt 或“汇率”，查询卖出 USDT、收支付宝或微信的报价前十名（本次返回范围内按价格降序，不按金额筛选）。';
+  if (command === 'help') return '点击下方“查询汇率”按钮，或发送 z0，查询卖出 USDT、收支付宝或微信的报价前十名（本次返回范围内按价格降序，不按金额筛选）。';
   try { return quoteText(await fetchQuotes(fetcher)); }
-  catch { return '欧易报价查询失败或接口格式发生变化，本次没有可用的实时报价。请稍后重新发送 /usdt；不会用旧价格代替。'; }
+  catch { return '欧易报价查询失败或接口格式发生变化，本次没有可用的实时报价。请稍后点击“查询汇率”或发送 z0；不会用旧价格代替。'; }
 }
 
 async function main() {
@@ -69,7 +69,7 @@ async function main() {
         await request('sendMessage', {
           chat_id: config.chatId, text,
           link_preview_options: { is_disabled: true },
-          reply_markup: { inline_keyboard: [[{ text: '打开欧易卖币页面', url: 'https://www.okx.com/zh-hans/p2p-markets/cny/sell-usdt' }]] },
+          reply_markup: { keyboard: [[{ text: '查询汇率' }]], resize_keyboard: true, is_persistent: true, one_time_keyboard: false, input_field_placeholder: '点击查询汇率，或输入 z0' },
         });
       }
       failures = 0;

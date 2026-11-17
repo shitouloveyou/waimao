@@ -1,8 +1,9 @@
 # Telegram USDT quote queries
 
 The existing inquiry notifications and daily summary remain unchanged. A separate
-`edgevora-telegram-query.service` receives `/usdt`, `汇率`, or `USDT汇率` in the
-configured owner's private chat. `/help` and `/start` explain the command.
+`edgevora-telegram-query.service` receives `z0`, `查询汇率`, `/usdt`, `汇率`, or `USDT汇率` in the
+configured owner's private chat. Replies install a persistent, resized
+`查询汇率` reply keyboard. Send `z0` once after deployment to display it. `/help` and `/start` explain the command.
 No OKX login or trading credentials are used. The bot only reads public quotes.
 
 ## Data and ranking
