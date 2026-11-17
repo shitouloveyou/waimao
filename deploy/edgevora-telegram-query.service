@@ -1,0 +1,25 @@
+[Unit]
+Description=Edgevora private Telegram USDT quote queries
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/srv/edgevora/app
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/edgevora.env
+ExecStart=/usr/bin/node /srv/edgevora/app/scripts/telegram-query.mjs run
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/edgevora/data
+UMask=0077
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target
