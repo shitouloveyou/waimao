@@ -1,4 +1,5 @@
 "use client";
+import AnimatedNumber from "./animated-number";
 import { useState } from "react";
 import type { EventRecord } from "@/lib/operations";
 import type { Inquiry, Product, SalesOrder, SiteSettings } from "@/lib/types";
@@ -73,10 +74,10 @@ export default function Operations({ events, inquiries, orders, products }: { ev
   const receivable = orders.filter(item=>(item.currency||"USD")==="USD").reduce((sum,item)=>sum+Math.max(0,item.amount-item.paid),0);
   return <div className="operations">
     <header><h1>运营中心</h1><select value={days} onChange={event => setDays(event.target.value)}><option value="7">最近7天</option><option value="30">最近30天</option><option value="90">最近90天</option></select></header>
-    <div className="metrics">{overview.map(item => <article key={item.label}><small>{item.label}页面浏览</small><strong>{item.views}</strong><p>产品点击 {item.products} 次 · WhatsApp 点击 {item.whatsapp} 次</p></article>)}</div>
+    <div className="metrics">{overview.map(item => <article key={item.label}><small>{item.label}页面浏览</small><strong><AnimatedNumber value={item.views}/></strong><p>产品点击 {item.products} 次 · WhatsApp 点击 {item.whatsapp} 次</p></article>)}</div>
     <p>按北京时间（UTC+8）每日零点分界。累计为已有记录的全部数据，不受右上角日期筛选影响。</p>
     <h2>所选期间合计（含今天，最近{days}天）</h2>
-    <div className="metrics">{[["期间页面浏览", views.length], ["期间访问会话", visitors], ["期间产品点击", clicks], ["期间 WhatsApp 点击", whatsapp], ["期间询盘提交", leads], ["期间询盘转化率", rate(leads)]].map(([label, value]) => <article key={label}><small>{label}</small><strong>{value}</strong></article>)}</div>
+    <div className="metrics">{[["期间页面浏览", views.length], ["期间访问会话", visitors], ["期间产品点击", clicks], ["期间 WhatsApp 点击", whatsapp], ["期间询盘提交", leads], ["期间询盘转化率", rate(leads)]].map(([label, value]) => <article key={label}><small>{label}</small><strong>{typeof value === "number" ? <AnimatedNumber value={value}/> : value}</strong></article>)}</div>
     <article className="link-builder"><h2>每日访问与点击明细</h2><p>最近{days}天，日期从新到旧；没有记录的日期显示为0。浏览次数和点击次数不等于独立客户人数。</p><div style={{ overflowX: "auto", maxHeight: 480 }}><table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", textAlign: "left" }}><thead><tr>{["日期（北京时间）", "页面浏览", "产品点击", "WhatsApp 点击", "询盘提交"].map(label => <th key={label} style={{ padding: "12px 8px", borderBottom: "1px solid #ddd" }}>{label}</th>)}</tr></thead><tbody>{daily.map(day => <tr key={day.date}><td style={{ padding: "10px 8px" }}>{day.date}{day.date === chinaToday ? "（今日）" : ""}</td>{[day.views, day.products, day.whatsapp, day.leads].map((value, index) => <td key={index} style={{ padding: "10px 8px" }}>{value}</td>)}</tr>)}</tbody></table></div></article>
     <div className="business-alerts"><article className={followupsDue?"warn":""}><small>到期客户跟进</small><b>{followupsDue}</b><span>{followupsDue?"请到客户管理处理":"目前没有到期任务"}</span></article><article className={orderDelays?"danger":""}><small>可能延期订单</small><b>{orderDelays}</b><span>{orderDelays?"请检查生产和发货计划":"订单计划正常"}</span></article><article className={receivable?"warn":""}><small>USD 未收余额</small><b>{receivable.toLocaleString()}</b><span>发货前核对付款条款</span></article></div>
     <p>期间产品点击率：{views.length ? (clicks / views.length * 100).toFixed(1) + "%" : "—"}（产品点击次数 ÷ 页面浏览次数）。访问会话按浏览器标签页识别，刷新会增加页面浏览；这不是社媒广告曝光点击率。已有统计记录继续保留，可能包含自己测试网站产生的访问；未采集期间无法补回。</p>

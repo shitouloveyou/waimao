@@ -129,7 +129,7 @@ export default function Storefront({ initialProducts, settings }: {
         backgroundSize: product.image === "/scissors-catalog.png" && product.imagePosition ? "300% 200%" : "contain",
         backgroundRepeat: "no-repeat",
     } : undefined;
-    return <main>
+    return <main className="storefront">
     {submitError && <div className="form-feedback" role="alert"><TranslatedText>{submitError}</TranslatedText></div>}
     {busy && <div className="form-feedback" role="status"><TranslatedText>{"Sending your inquiry\u2026"}</TranslatedText></div>}
     <header className="nav">
