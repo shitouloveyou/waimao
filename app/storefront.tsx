@@ -10,6 +10,7 @@ import { categorySlug } from "@/lib/slug";
 import BrandMark from "./brand-mark";
 import CompanyProof from "./company-proof";
 import HeroMedia from "./hero-media";
+import LanguageSwitcher from "./language-switcher";
 const socialIcon = (name: string) => name === "Instagram" ? <Instagram /> : name === "Facebook" ? <Facebook /> : <span className="tiktok-mark"><TranslatedText>{"TK"}</TranslatedText></span>;
 export default function Storefront({ initialProducts, settings }: {
     initialProducts: Product[];
@@ -137,6 +138,7 @@ export default function Storefront({ initialProducts, settings }: {
       <nav className={menu ? "open" : ""}>
         <a href="#products"><TranslatedText>{"Products"}</TranslatedText></a><Link href="/oem"><TranslatedText>{"OEM Service"}</TranslatedText></Link><Link href="/quality"><TranslatedText>{"Quality"}</TranslatedText></Link><Link href="/faq"><TranslatedText>{"FAQ"}</TranslatedText></Link><a href="#about"><TranslatedText>{"About"}</TranslatedText></a><a className="nav-quote" href="#quote"><TranslatedText>{"Request a Quote"}</TranslatedText></a>
       </nav>
+      <LanguageSwitcher inline/>
       <TranslatedButton className="menu" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</TranslatedButton>
     </header>
 

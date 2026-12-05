@@ -162,3 +162,13 @@ body{background:#fff;color:var(--ink)}
  .product:hover,.storefront .content-grid article:hover,.hero-actions a:hover,.nav-quote:hover,.quote .submit:hover,.catalog-tool-dock button:hover,.catalog-tool-dock button:has(+button:hover),.catalog-tool-dock button:hover+button{transform:none}
 }
 @media print{.admin-workspace-bar{display:none}.product,.admin-main .metrics article{box-shadow:none}.product::after,.metrics>article::after,.content-grid>article::after{display:none}}
+
+/* One compact native language picker; homepage shares the existing navigation row. */
+.language-select-wrap{position:relative;width:128px;flex-shrink:0}
+.language-select-wrap select{display:block;appearance:none;-webkit-appearance:none;width:100%;height:42px;padding:0 34px 0 14px;border:1px solid #a8bcad;border-radius:8px;background:#fff;color:#173b2d;font-size:14px;line-height:normal;cursor:pointer;letter-spacing:0}
+.language-select-wrap>svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#173b2d;pointer-events:none}
+.language-inline{flex-shrink:0}.storefront .nav{gap:22px}.storefront .nav>nav{margin-left:auto}
+.language-bar.language-compact{display:flex;justify-content:flex-end;padding:5px 5%;background:#f3f7f4;border-bottom:1px solid #dce5df}
+@media(min-width:901px) and (max-width:1200px){.storefront .nav{padding-left:3vw;padding-right:3vw;gap:14px}.storefront .nav nav{gap:16px}.storefront .nav .brand b{font-size:13px;letter-spacing:.05em}.storefront .nav .brand small{letter-spacing:.12em}.storefront .nav-quote{padding:12px}.language-select-wrap{width:116px}}
+@media(max-width:900px){.language-inline{margin-left:auto}.storefront .nav{gap:14px}.storefront .nav>nav{margin-left:0}.storefront .nav>.menu{flex-shrink:0;padding:8px}}
+@media(max-width:600px){.storefront .nav{padding-left:14px;padding-right:14px;gap:8px}.storefront .nav>.brand{flex:1;min-width:0}.storefront .nav>.brand b{font-size:11px;letter-spacing:0;overflow-wrap:anywhere}.storefront .nav>.brand small{font-size:8px;letter-spacing:0}.language-select-wrap{width:110px}.language-select-wrap select{font-size:16px;height:42px;padding-left:10px;padding-right:28px}.language-bar.language-compact{padding:5px 14px}}
