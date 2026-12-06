@@ -8,6 +8,7 @@ import { ArrowRight, Check, Facebook, Heart, Instagram, Mail, Menu, MessageCircl
 import type { Product, SiteSettings } from "@/lib/types";
 import { categorySlug } from "@/lib/slug";
 import BrandMark from "./brand-mark";
+import "./catalog.css";
 import CompanyProof from "./company-proof";
 import HeroMedia from "./hero-media";
 import LanguageSwitcher from "./language-switcher";
@@ -130,7 +131,7 @@ export default function Storefront({ initialProducts, settings }: {
         backgroundSize: product.image === "/scissors-catalog.png" && product.imagePosition ? "300% 200%" : "contain",
         backgroundRepeat: "no-repeat",
     } : undefined;
-    return <main className="storefront">
+    return <main className="storefront catalog-storefront">
     {submitError && <div className="form-feedback" role="alert"><TranslatedText>{submitError}</TranslatedText></div>}
     {busy && <div className="form-feedback" role="status"><TranslatedText>{"Sending your inquiry\u2026"}</TranslatedText></div>}
     <header className="nav">
@@ -165,7 +166,7 @@ export default function Storefront({ initialProducts, settings }: {
       <div className="filters">{categories.map(item => <TranslatedButton key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}><TranslatedText>{item}</TranslatedText></TranslatedButton>)}</div>
       <div className="category-links"><span><TranslatedText>{"Browse category pages:"}</TranslatedText></span>{categories.filter(item => item !== "All").map(item => <Link href={`/categories/${categorySlug(item)}`} key={item}><TranslatedText>{item}</TranslatedText></Link>)}</div>
       <div className="products">{products.map((product) => <article className="product" key={product.id}>
-        <Link href={productPath(product)} className="product-art" style={imageStyle(product)} aria-label={`View ${product.name}`}><span><TranslatedText>{String(initialProducts.findIndex(item => item.id === product.id) + 1).padStart(2, "0")}</TranslatedText></span></Link>
+        <Link href={productPath(product)} className="product-art" style={imageStyle(product)} aria-label={`View ${product.name}`}></Link>
         <div className="product-body"><span className="product-category"><TranslatedText>{product.category}</TranslatedText></span><h3><Link href={productPath(product)}><TranslatedText field="name" translations={product.translations}>{product.name}</TranslatedText></Link></h3><p><TranslatedText field="description" translations={product.translations}>{product.description}</TranslatedText></p><dl><div><dt><TranslatedText>{"Material"}</TranslatedText></dt><dd><TranslatedText>{product.material}</TranslatedText></dd></div><div><dt><TranslatedText>{"MOQ"}</TranslatedText></dt><dd><TranslatedText>{product.moq}</TranslatedText></dd></div></dl><div className="product-card-tools"><TranslatedButton className={favorites.includes(product.id) ? "selected" : ""} onClick={() => toggleFavorite(product.id)} title="Save product"><Heart /><TranslatedText>{" Save"}</TranslatedText></TranslatedButton><TranslatedButton className={compare.includes(product.id) ? "selected" : ""} onClick={() => toggleCompare(product.id)} title="Compare product"><Scale /><TranslatedText>{" Compare"}</TranslatedText></TranslatedButton><TranslatedButton className={basket[product.id] ? "selected" : ""} onClick={() => addBasket(product.id)} title="Add to inquiry list"><ShoppingBasket /><TranslatedText>{" Add to RFQ"}</TranslatedText></TranslatedButton></div><div className="product-foot"><b><TranslatedText>{product.price}</TranslatedText></b><Link href={productPath(product)}><TranslatedText>{"Details "}</TranslatedText><ArrowRight /></Link></div></div>
       </article>)}</div>
     </section>
