@@ -1,0 +1,30 @@
+.admin-sign-in {
+  min-height: 100svh;
+  padding: 28px clamp(20px, 6vw, 88px);
+  background: #f2f0e8;
+  color: #252a20;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.admin-sign-in header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-sign-in header a { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.sign-in-form {
+  place-self: center;
+  width: min(100%, 460px);
+  margin: 32px 0;
+  padding: clamp(24px, 6vw, 46px);
+  background: #fffdf8;
+  border: 1px solid #dcd9cc;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px #2d332014;
+}
+.sign-in-form h1 { margin: 0 0 32px; font-size: clamp(26px, 6vw, 34px); }
+.sign-in-form label { display: block; margin: 20px 0 8px; font-weight: 600; }
+.sign-in-form input { width: 100%; min-height: 48px; border: 1px solid #aaa99b; border-radius: 6px; padding: 10px 12px; background: #fff; color: inherit; }
+.sign-in-password { position: relative; }
+.sign-in-password input { padding-right: 86px; }
+.sign-in-password button { position: absolute; inset: 2px 2px 2px auto; padding: 0 10px; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 13px; }
+.sign-in-form small { display: block; margin-top: 8px; color: #5b5e50; line-height: 1.6; }
+.sign-in-error { color: #9a2721; background: #fff0eb; border-radius: 6px; padding: 10px 12px; }
+.sign-in-submit { width: 100%; min-height: 48px; margin-top: 24px; border: 0; border-radius: 6px; color: #fff; background: #3c482e; font-weight: 700; cursor: pointer; }
+.sign-in-submit:disabled { opacity: .7; cursor: wait; }
