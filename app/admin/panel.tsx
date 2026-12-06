@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowUp, BarChart3, Calculator, CheckSquare, ClipboardList, Copy, FileText, ImageUp, Inbox, LogIn, LogOut, Package, Plus, Save, Settings, Star, Trash2, Users } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, BarChart3, Calculator, CheckSquare, ClipboardList, Copy, FileText, ImageUp, Inbox, LogOut, Package, Plus, Save, Settings, Star, Trash2, Users } from "lucide-react";
 import type { Inquiry, Product, SalesOrder, SiteSettings } from "@/lib/types";
 import type { EventRecord } from "@/lib/operations";
 import Operations from "./operations";
@@ -18,17 +18,10 @@ import SecuritySettings from "./security-settings";
 import AdminNavigation, { adminTabLabel } from "./admin-navigation";
 import HeroVideoManager from "./hero-video-manager";
 
-export default function AdminPanel({ initialAuthed, initialProducts, inquiries, initialOrders, initialSettings, events = [], readiness }: { initialAuthed:boolean; initialProducts:Product[]; inquiries:Inquiry[]; initialOrders:SalesOrder[]; initialSettings:SiteSettings; events?:EventRecord[]; readiness:DeploymentReadiness }) {
-  const [products,setProducts]=useState(initialProducts), [settings,setSettings]=useState(initialSettings), [password,setPassword]=useState(""), [error,setError]=useState(""), [saved,setSaved]=useState(false), [uploading,setUploading]=useState(""), [productSearch,setProductSearch]=useState(""), [tab,setTab]=useState<"operations"|"products"|"inquiries"|"crm"|"quotes"|"orders"|"workflow"|"logistics"|"settings">("operations");
-  const [code, setCode] = useState("");
-  const [loginBusy, setLoginBusy] = useState(false);
+export default function AdminPanel({ initialProducts, inquiries, initialOrders, initialSettings, events = [], readiness }: { initialProducts:Product[]; inquiries:Inquiry[]; initialOrders:SalesOrder[]; initialSettings:SiteSettings; events?:EventRecord[]; readiness:DeploymentReadiness }) {
+  const [products,setProducts]=useState(initialProducts), [settings,setSettings]=useState(initialSettings), [saved,setSaved]=useState(false), [uploading,setUploading]=useState(""), [productSearch,setProductSearch]=useState(""), [tab,setTab]=useState<"operations"|"products"|"inquiries"|"crm"|"quotes"|"orders"|"workflow"|"logistics"|"settings">("operations");
   const [inquiryRows, setInquiryRows] = useState(inquiries);
   useEffect(()=>{const brand=document.querySelector(".admin-brand");const mark=brand?.querySelector("span");const name=brand?.querySelector("b");if(name)name.textContent=settings.companyName.toUpperCase();if(mark){mark.textContent="";if(settings.logo){const image=document.createElement("img");image.src=settings.logo;image.alt=`${settings.companyName} logo`;mark.appendChild(image);}else mark.textContent=settings.companyName.split(/\s+/).map(word=>word[0]).join("").slice(0,2).toUpperCase()||"EV";}},[settings.companyName,settings.logo]);
-  async function login(e:React.FormEvent){
-    e.preventDefault(); if(loginBusy)return; setLoginBusy(true);setError("");
-    try { const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password,code})}); const data=await r.json(); if(r.ok && data.ok)location.reload(); else setError(data.error||"登录失败，请重试"); }
-    catch { setError("网络异常，请稍后重试"); } finally {setLoginBusy(false);}
-  }
   async function logout(){await fetch("/api/admin/logout",{method:"POST"});location.reload();}
   async function saveProducts(next=products){try {const r=await fetch("/api/admin/products",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(next)});if(!r.ok) throw new Error();setSaved(true);setTimeout(()=>setSaved(false),2200);}catch {alert("保存失败，请检查登录状态并重试");}}
   async function saveSettings(){try {const r=await fetch("/api/admin/settings",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(settings)});if(!r.ok) throw new Error();setSaved(true);setTimeout(()=>setSaved(false),2200);}catch {alert("保存失败，请检查登录状态并重试");}}
@@ -37,7 +30,6 @@ export default function AdminPanel({ initialAuthed, initialProducts, inquiries, 
   function duplicate(i:number){const source=products[i];const copy={...source,id:`${source.id}-copy-${Date.now().toString().slice(-5)}`,name:`${source.name} Copy`,active:false,featured:false};setProducts(items=>[...items.slice(0,i+1),copy,...items.slice(i+1)]);}
   const completeness=(product:Product)=>Math.round([product.image,product.name,product.category,product.description,product.material,product.moq,product.blade,product.size,product.applications,product.features,product.customization,product.leadTime].filter(Boolean).length/12*100);
   async function upload(i:number,file?:File){if(!file)return;setUploading(products[i].id);const fd=new FormData();fd.append("image",file);const r=await fetch("/api/admin/upload",{method:"POST",body:fd});if(r.ok){const {url}=await r.json();const next=products.map((p,n)=>n===i?{...p,image:url,imagePosition:undefined}:p);setProducts(next);await saveProducts(next);}else alert("图片上传失败，请使用 JPG、PNG 或 WebP，且不超过 5MB");setUploading("");}
-  if(!initialAuthed)return <main className="admin-login"><a href="/"><ArrowLeft/> 返回网站</a><form onSubmit={login}><div className="admin-mark">EV</div><span>Edgevora Tools 网站后台</span><h1>欢迎回来</h1><p>请输入后台管理密码</p><label>管理密码<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoFocus placeholder="请输入密码"/></label><label>手机动态码 / 恢复码<input value={code} onChange={e=>setCode(e.target.value)} autoComplete="one-time-code" maxLength={32} placeholder="尚未绑定时留空"/></label>{error&&<div className="admin-error">{error}</div>}<button disabled={loginBusy}><LogIn/> {loginBusy?"登录中…":"进入后台"}</button><small>请在服务器环境变量中设置强密码<br/>不要重复使用其他账户密码</small></form></main>;
   return <main className="admin"><aside><div className="admin-brand"><span>EV</span><b>EDGEVORA TOOLS</b><small>管理后台</small></div><AdminNavigation tab={tab} onChange={setTab} unread={inquiryRows.filter(item=>!item.viewedAt).length}/><div className="admin-side-actions"><a href="/"><ArrowLeft/> 查看网站</a><button onClick={logout}><LogOut/> 退出登录</button></div></aside><section className="admin-main"><div className="admin-workspace-bar"><div><span>工作台</span><b>{adminTabLabel(tab)}</b></div><a href="/" target="_blank" rel="noreferrer">预览网站</a></div>
   {tab==="operations" && <Operations events={events} inquiries={inquiries} orders={initialOrders} products={products} settings={settings} readiness={readiness}/>}
   {tab==="quotes" && <QuoteManager inquiries={inquiries} products={products} settings={settings}/>}
